@@ -26,11 +26,14 @@ function scaleRecipe(recipe: Recipe | null, targetServings: number, conversions:
     //    - whole: round(quantity * scaleFactor) with minimum of 1
     //    - nonLinear: quantity * sqrt(scaleFactor) or similar diminishing curve
     //    - fixed: quantity unchanged
+    //.   - When scaling, also consider unit conversions if needed (e.g., 0.5 cups → 8 tablespoons)
     // 
-    // 4. SMART ROUNDING
+    // 4. SMART ROUNDING (THIS IS THE TRICKIEST PART AND MOST IMPORTANT FOR USER EXPERIENCE)
     //    - Convert awkward decimals to friendly fractions (0.25 → "1/4")
-    //    - Round to sensible precision based on unit type
-    //    - Avoid over-precision (not "0.237 tsp")
+    //    - Make sure to round fractions to sensible precision (e.g., 0.333 → "0.3" or 0.9 → "1")
+    //.   - 0.9 might not make sense for tablespoons, but 0.9 kg might be fine. Consider unit type when rounding.
+    //    - Round to sensible precision based on unit type. For example, for teaspoons, round to nearest 0.25 tsp, for cups round to nearest 0.125 cup, etc.
+    //    - Avoid over-precision (not "0.237 tsp"). Aim for user-friendly quantities. In all cases, max 2 decimals if not converted to fraction.
     // 
     // 5. UNIT CONVERSION
     //    - Convert "down" when below threshold (0.1 cups → tablespoons)
@@ -38,17 +41,6 @@ function scaleRecipe(recipe: Recipe | null, targetServings: number, conversions:
     //    - Chain conversions if needed (cups → ml → liters)
     //    - Track if conversion happened (wasConverted flag)
     // 
-    // 6. INVENTORY CHECKING (if inventory provided)
-    //    - Match ingredients to inventory by name
-    //    - Compare required vs available (handle unit differences)
-    //    - Set inventoryStatus: sufficient, insufficient, partial, unknown
-    //    - Generate warnings for insufficient stock
-    // 
-    // 7. WARNING GENERATION
-    //    - Inventory shortages
-    //    - Precision loss (very small or very large quantities)
-    //    - Unknown units (can't convert)
-    //    - Non-linear scaling notes
 
     return recipe; // Placeholder return until implementation is done
 }
