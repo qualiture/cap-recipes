@@ -1,0 +1,32 @@
+{
+    "arrowParens": "always",
+    "semi": true,
+    "singleQuote": true,
+    "trailingComma": "es5",
+    "printWidth": 160,
+    "tabWidth": 4,
+    "useTabs": false,
+    "bracketSpacing": true,
+    "endOfLine": "lf",
+    "requirePragma": false,
+    "insertPragma": false,
+    "proseWrap": "preserve",
+    "quoteProps": "as-needed",
+    "htmlWhitespaceSensitivity": "css",
+    "overrides": [
+        {
+            "files": ["**/*.yaml"],
+            "options": {
+                "tabWidth": 2
+            }
+        },
+        {
+            "files": ["**/*.xml"],
+            "options": {
+                "parser": "xml",
+                "plugins": ["@prettier/plugin-xml"],
+                "singleAttributePerLine": true
+            }
+        }
+    ]
+}

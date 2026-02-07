@@ -1,0 +1,67 @@
+<mvc:View
+    controllerName="nl.qualiture.recipes.ui5.controller.Detail"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+>
+    <Page
+        id="detailPage"
+        title="{name}"
+        showNavButton="false"
+    >
+        <content>
+            <ObjectHeader
+                title="{name}"
+                intro="Recipe"
+                number="{servings}"
+                numberUnit="servings"
+            >
+                <attributes>
+                    <ObjectAttribute text="{description}" />
+                </attributes>
+            </ObjectHeader>
+
+            <Toolbar class="sapUiSmallMarginBegin">
+                <Title
+                    text="Change servings:"
+                    level="H2"
+                />
+                <StepInput
+                    width="10rem"
+                    value="{View>/servings}"
+                    change=".onChangeServings"
+                    min="1"
+                />
+            </Toolbar>
+            <Panel
+                headerText="Ingredients"
+                class="sapUiResponsiveMargin"
+            >
+                <content>
+                    <List
+                        items="{
+                            path: 'ingredients',
+                            parameters: {
+                                $orderby: 'ID'
+                            }
+                        }"
+                    >
+                        <ObjectListItem
+                            title="{name}"
+                            number="{
+                                parts:[{ path:'quantity' }, { path:'unit' }],
+                                type: 'sap.ui.model.type.Unit',
+                                formatOptions: { 
+                                    showMeasure: true,
+                                    minFractionDigits: 0
+                                }
+                            }"
+                        >
+                            <ObjectAttribute text="{category}" />
+                        </ObjectListItem>
+                    </List>
+                </content>
+            </Panel>
+        </content>
+    </Page>
+</mvc:View>

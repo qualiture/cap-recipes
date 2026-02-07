@@ -1,0 +1,53 @@
+ID,recipe_ID,name,quantity,unit,category,scalingType
+1,1,All-Purpose Flour,2,cup,dry,linear
+2,1,Eggs,2,piece,dairy,whole
+3,1,Baking Powder,1,tbsp,dry,linear
+4,2,Canned Tomatoes,800,g,wet,linear
+5,2,Fresh Basil,12,leaf,herb,nonlinear
+6,2,Heavy Cream,0.5,cup,dairy,linear
+7,3,Ripe Bananas,3,piece,produce,whole
+8,3,Sugar,0.75,cup,dry,linear
+9,3,Vanilla Extract,1,tsp,flavoring,fixed
+10,4,Chicken Thighs,600,g,meat,linear
+11,4,Onion,1,piece,produce,whole
+12,4,Garlic Cloves,3,clove,flavoring,whole
+13,4,Curry Powder,2,tbsp,spice,linear
+14,4,Coconut Milk,400,ml,wet,linear
+15,4,Rice,2,cup,dry,linear
+16,5,Broccoli Florets,200,g,produce,linear
+17,5,Carrot,1,piece,produce,whole
+18,5,Bell Pepper,1,piece,produce,whole
+19,5,Soy Sauce,2,tbsp,condiment,linear
+20,5,Sesame Oil,1,tbsp,oil,linear
+21,5,Garlic Cloves,2,clove,flavoring,whole
+22,6,Ground Beef,400,g,meat,linear
+23,6,Taco Shells,8,piece,grain,whole
+24,6,Onion,0.5,piece,produce,linear
+25,6,Tomato,2,piece,produce,whole
+26,6,Cheddar Cheese,1,cup,dairy,linear
+27,6,Salsa,0.5,cup,condiment,linear
+28,6,Lettuce,4,leaf,produce,linear
+29,7,Butter,1,cup,dairy,linear
+30,7,Sugar,1,cup,dry,linear
+31,7,Brown Sugar,0.5,cup,dry,linear
+32,7,Eggs,2,piece,dairy,whole
+33,7,All-Purpose Flour,2.5,cup,dry,linear
+34,7,Baking Soda,1,tsp,dry,linear
+35,7,Chocolate Chips,1.5,cup,dry,linear
+36,7,Vanilla Extract,1,tsp,flavoring,fixed
+37,8,Romaine Lettuce,1,head,produce,whole
+38,8,Croutons,1,cup,grain,linear
+39,8,Parmesan Cheese,0.5,cup,dairy,linear
+40,8,Caesar Dressing,0.25,cup,condiment,linear
+41,8,Lemon Juice,1,tbsp,flavoring,linear
+42,8,Anchovy Fillets,2,piece,seafood,whole
+43,9,Spaghetti,400,g,grain,linear
+44,9,Ground Beef,500,g,meat,linear
+45,9,Onion,1,piece,produce,whole
+46,9,Garlic Cloves,3,clove,flavoring,whole
+47,9,Tomato Sauce,800,g,wet,linear
+48,9,Olive Oil,2,tbsp,oil,linear
+49,9,Basil Leaves,8,leaf,herb,nonlinear
+50,10,Bread Slices,2,piece,grain,whole
+51,10,Cheddar Cheese Slices,2,piece,dairy,whole
+52,10,Butter,1,tbsp,dairy,linear

@@ -1,0 +1,31 @@
+<mvc:View
+    controllerName="nl.qualiture.recipes.ui5.controller.Master"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <Page
+        id="masterPage"
+        title="Recipes"
+    >
+        <content>
+            <List
+                id="recipeList"
+                items="{
+                    path: '/Recipes',
+                    parameters: {
+                        $orderby: 'name'
+                    }
+                }"
+                mode="SingleSelectMaster"
+                selectionChange=".onRecipeSelect"
+            >
+                <StandardListItem
+                    title="{name}"
+                    description="{description}"
+                    info="{servings} servings"
+                    type="Active"
+                />
+            </List>
+        </content>
+    </Page>
+</mvc:View>

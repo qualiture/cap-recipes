@@ -1,0 +1,23 @@
+{
+    "compilerOptions": {
+        "target": "ESNext",
+        "module": "NodeNext",
+        "moduleResolution": "NodeNext",
+        "esModuleInterop": true,
+        "forceConsistentCasingInFileNames": true,
+        "strict": true,
+        "strictNullChecks": false,
+        "skipLibCheck": true,
+        "sourceMap": true,
+        "allowJs": true,
+        "types": ["@sapui5/types", "jest"],
+        "paths": {
+            "@sap/cds": ["./node_modules/@cap-js/cds-types"],
+            "#cds-models/*": ["./@cds-models/*"]
+        },
+        "isolatedModules": true,
+        "rootDir": "./"
+    },
+    "include": ["./srv/**/*", "./test/**/*", "./app/**/*"],
+    "exclude": ["node_modules", "dist", "**/*.*js"]
+}

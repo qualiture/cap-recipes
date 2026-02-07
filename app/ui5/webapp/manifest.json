@@ -1,0 +1,130 @@
+{
+    "_version": "2.0.0",
+
+    "sap.app": {
+        "id": "nl.qualiture.recipes.ui5",
+        "type": "application",
+        "i18n": "i18n/i18n.properties",
+        "title": "{{appTitle}}",
+        "description": "{{appDescription}}",
+        "applicationVersion": {
+            "version": "0.0.1"
+        },
+        "resources": "resources.json",
+        "dataSources": {
+            "mainService": {
+                "uri": "/recipes/",
+                "type": "OData",
+                "settings": {
+                    "annotations": [],
+                    "odataVersion": "4.0"
+                }
+            }
+        }
+    },
+    "sap.ui": {
+        "technology": "UI5",
+        "icons": {
+            "icon": "",
+            "favIcon": "",
+            "phone": "",
+            "phone@2": "",
+            "tablet": "",
+            "tablet@2": ""
+        },
+        "deviceTypes": {
+            "desktop": true,
+            "tablet": true,
+            "phone": true
+        }
+    },
+    "sap.ui5": {
+        "flexEnabled": false,
+        "dependencies": {
+            "minUI5Version": "1.144.0",
+            "libs": {
+                "sap.m": {},
+                "sap.ui.core": {}
+            }
+        },
+        "contentDensities": {
+            "compact": false,
+            "cozy": true
+        },
+        "models": {
+            "i18n": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "settings": {
+                    "bundleName": "nl.qualiture.recipes.ui5.i18n.i18n"
+                }
+            },
+            "": {
+                "dataSource": "mainService",
+                "preload": true,
+                "settings": {
+                    "synchronizationMode": "None",
+                    "operationMode": "Server",
+                    "autoExpandSelect": true,
+                    "earlyRequests": true,
+                    "groupId": "$direct"
+                }
+            }
+        },
+        "resources": {
+            "css": [
+                {
+                    "uri": "css/style.css"
+                }
+            ]
+        },
+        "routing": {
+            "config": {
+                "routerClass": "sap.m.routing.Router",
+                "type": "View",
+                "viewType": "XML",
+                "path": "nl.qualiture.recipes.ui5.view",
+                "controlAggregation": "pages",
+                "controlId": "app",
+                "transition": "slide"
+            },
+            "routes": [
+                {
+                    "pattern": "",
+                    "name": "master",
+                    "target": ["master", "detail"]
+                },
+                {
+                    "pattern": "recipe/{recipeId}",
+                    "name": "detail",
+                    "target": ["master", "detail"]
+                },
+                {
+                    "pattern": ":?query:",
+                    "name": "RouteMain",
+                    "target": ["TargetMain"]
+                }
+            ],
+            "targets": {
+                "master": {
+                    "name": "Master",
+                    "controlAggregation": "masterPages",
+                    "id": "master"
+                },
+                "detail": {
+                    "name": "Detail",
+                    "controlAggregation": "detailPages",
+                    "id": "detail"
+                },
+                "TargetMain": {
+                    "id": "Main",
+                    "name": "Main"
+                }
+            }
+        },
+        "rootView": {
+            "viewName": "nl.qualiture.recipes.ui5.view.App",
+            "type": "XML",
+            "id": "App"
+        }
+    }
+}

@@ -1,0 +1,10 @@
+ID,fromUnit,toUnit,factor,threshold,direction
+1,cup,tbsp,16,0.25,down
+2,tbsp,tsp,3,0.5,down
+3,cup,ml,236.588,500,up
+4,g,kg,0.001,1000,up
+5,tsp,ml,4.929,50,up
+6,ml,l,0.001,1000,up
+7,l,ml,1000,0,down
+8,kg,g,1000,0,down
+9,tbsp,ml,14.787,100,up
