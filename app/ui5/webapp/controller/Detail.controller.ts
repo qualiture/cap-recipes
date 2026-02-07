@@ -6,7 +6,7 @@ import ODataContextBinding, { ODataContextBinding$DataReceivedEvent } from 'sap/
 import BaseController from './BaseController';
 import { Recipe } from '../types/Recipe';
 import { StepInput$ChangeEvent } from 'sap/m/StepInput';
-import debounce from '../utils/Debounce';
+import debounce from '../utils/debounce';
 
 /**
  * @namespace nl.qualiture.recipes.ui5.controller
@@ -65,6 +65,7 @@ export default class Detail extends BaseController {
                     console.info('Data received for detail view', data, event.getParameters());
 
                     this.viewModel.setProperty('/servings', data?.servings || 0);
+                    this.viewModel.setProperty('/ingredients', data?.ingredients || []);
                 },
             },
         });
@@ -74,21 +75,30 @@ export default class Detail extends BaseController {
 
     private updateServings(newServings: number): void {
         const ctx = this.getBoundContext();
-        const actionCtx = ctx
-            .getModel()
-            .bindContext('RecipesService.scaleRecipe(...)', ctx) as ODataContextBinding;
+        const actionCtx = ctx.getModel().bindContext('RecipesService.scaleRecipe(...)', ctx) as ODataContextBinding;
 
         actionCtx.setParameter('targetServings', newServings);
-        actionCtx.invoke().then(() => {
-            console.info('Recipe scaled successfully');
-        }).catch((error) => {
-            console.error('Error scaling recipe', error);
-        });
+        actionCtx
+            .invoke()
+            .then(() => {
+                console.info('Recipe scaled successfully');
+                // Get the scaled recipe from the action result
+                const scaledRecipe = actionCtx.getBoundContext()?.getObject() as Recipe;
+
+                if (scaledRecipe?.ingredients) {
+                    // Update the View model with scaled ingredients
+                    this.viewModel.setProperty('/ingredients', scaledRecipe.ingredients);
+                }
+            })
+            .catch((error) => {
+                console.error('Error scaling recipe', error);
+            });
     }
 
     private setViewModel() {
         const model = new JSONModel({
-            servings: 0
+            servings: 0,
+            ingredients: [],
         });
 
         this.getView().setModel(model, 'View');

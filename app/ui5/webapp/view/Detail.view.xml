@@ -39,17 +39,13 @@
             >
                 <content>
                     <List
-                        items="{
-                            path: 'ingredients',
-                            parameters: {
-                                $orderby: 'ID'
-                            }
-                        }"
+                        id="ingredientsList"
+                        items="{View>/ingredients}"
                     >
                         <ObjectListItem
-                            title="{name}"
+                            title="{View>name}"
                             number="{
-                                parts:[{ path:'quantity' }, { path:'unit' }],
+                                parts:[{ path:'View>quantity' }, { path:'View>unit' }],
                                 type: 'sap.ui.model.type.Unit',
                                 formatOptions: { 
                                     showMeasure: true,
@@ -57,7 +53,7 @@
                                 }
                             }"
                         >
-                            <ObjectAttribute text="{category}" />
+                            <ObjectAttribute text="{View>category}" />
                         </ObjectListItem>
                     </List>
                 </content>
