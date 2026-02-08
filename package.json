@@ -3,18 +3,18 @@
     "version": "1.0.0",
     "description": "A simple CAP TypeScript template.",
     "dependencies": {
-        "@sap/cds": "^9",
-        "express": "^4"
+        "@sap/cds": "^9.7.0"
     },
     "devDependencies": {
         "@cap-js/cds-typer": ">=0.38",
         "@cap-js/cds-types": "^0.15.0",
         "@cap-js/sqlite": "^2",
-        "@sapui5/types": "^1.144.0",
+        "@sapui5/types": "^1.144.1",
         "@types/jest": "^30.0.0",
-        "@types/node": "^25.1.0",
+        "@types/node": "^25.2.2",
         "cds-plugin-ui5": "^0.16.3",
-        "cds-swagger-ui-express": "^0.10.0",
+        "cds-swagger-ui-express": "^0.11.0",
+        "husky": "^9.1.7",
         "lint-staged": "^16.2.7",
         "prettier": "^3.8.1",
         "ts-jest": "^29.4.6",
@@ -24,7 +24,8 @@
     "scripts": {
         "start": "cds-serve",
         "test": "jest --coverage",
-        "watch-ui5": "cds watch --open nl.qualiture.recipes.ui5/index.html?sap-ui-xx-viewCache=false --livereload false"
+        "watch-ui5": "cds watch --open nl.qualiture.recipes.ui5/index.html?sap-ui-xx-viewCache=false --livereload false",
+        "prepare": "husky"
     },
     "private": true,
     "imports": {
