@@ -45,13 +45,10 @@
                         <ObjectListItem
                             title="{View>name}"
                             number="{
-                                parts:[{ path:'View>quantity' }, { path:'View>unit' }],
-                                type: 'sap.ui.model.type.Unit',
-                                formatOptions: { 
-                                    showMeasure: true,
-                                    minFractionDigits: 0
-                                }
+                                parts:[{ path:'View>quantity' }],
+                                formatter:'.formatter.formatFriendlyFraction'
                             }"
+                            numberUnit="{View>unit}"
                         >
                             <ObjectAttribute text="{View>category}" />
                         </ObjectListItem>

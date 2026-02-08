@@ -7,6 +7,7 @@ import BaseController from './BaseController';
 import { Recipe } from '../types/Recipe';
 import { StepInput$ChangeEvent } from 'sap/m/StepInput';
 import debounce from '../utils/debounce';
+import formatter from '../model/formatter';
 
 /**
  * @namespace nl.qualiture.recipes.ui5.controller
@@ -14,6 +15,8 @@ import debounce from '../utils/debounce';
 export default class Detail extends BaseController {
     private viewModel!: JSONModel;
     private updateServingsDebounced!: (newServings: number) => void;
+
+    public formatter = formatter;
 
     // MARK: Lifecycle methods
 
