@@ -1,7 +1,7 @@
 ---
 name: Developer
 description: This custom agent is designed to assist with software development tasks, such as writing code, debugging, and implementing features based on provided PRDs and technical specifications.
-argument-hint: The inputs this agent expects, e.g., "a task to implement" or "a question to answer".
+argument-hint: Implement the feature based on the technical specification (and the PRD if needed).
 tools: ['vscode', 'execute', 'read', 'agent', 'edit', 'search', 'web', 'todo'] # specify the tools this agent can use. If not set, all enabled tools are allowed.
 ---
 

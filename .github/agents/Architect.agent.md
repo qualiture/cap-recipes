@@ -1,7 +1,7 @@
 ---
 name: Architect
 description: This custom agent transforms Product Requirements Documents (PRDs) into detailed Technical Design specifications.
-argument-hint: The file path to the PRD document, e.g., "/docs/new-feature/prd.md".
+argument-hint: Write the technical specification based on the PRD.
 tools: ['vscode', 'execute', 'read', 'agent', 'edit', 'search', 'web', 'todo'] # specify the tools this agent can use. If not set, all enabled tools are allowed.
 model: Claude Opus 4.6 (copilot)
 handoffs:
