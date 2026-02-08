@@ -1,7 +1,7 @@
 ---
 name: Product Owner
 description: This custom agent takes high-level feature requests and creates detailed Product Requirements Documents (PRDs) for the engineering team.
-argument-hint: A high-level feature request, e.g., "Implement a new dashboard for user analytics in our SAP CAP application."
+argument-hint: Write the PRD for the feature as described in the context.
 tools: ['vscode', 'execute', 'read', 'agent', 'edit', 'search', 'web', 'todo'] # specify the tools this agent can use. If not set, all enabled tools are allowed.
 model: Claude Opus 4.6 (copilot)
 handoffs:
