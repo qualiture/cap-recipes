@@ -59,6 +59,10 @@ To include the UI5 frontend:
 npm run watch-ui5
 ```
 
+## Based On
+
+This project is derived from [cap-ts-template](https://github.com/qualiture/cap-ts-template) — a ready-to-use starter template for building full-stack SAP CAP applications with TypeScript. The template provides a pre-configured project structure with a CAP backend, SAPUI5 TypeScript frontend, Jest testing setup, ESLint and Prettier configuration, and Husky / lintstaged pre-commit hook, so you can skip the boilerplate and start building right away.
+
 ## Tech Stack
 
 - **SAP Cloud Application Programming Model (CAP)** with CDS
