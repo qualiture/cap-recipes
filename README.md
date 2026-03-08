@@ -1,37 +1,68 @@
-# CAP TypeScript Template
+# CAP Recipes — AI-Driven Development Demo
 
-This is a CAP / SAPUI5 project written in TypeScript, which can be used as a starting point for quick app development.
+> **Demo application for "The SAP AI Intelligence Event for You"**
+> Booking.com Campus, Amsterdam — March 9–11, 2026
 
-To get started, simply rename the namespace `nl.qualiture` (and `nl/qualiture`) and the project name `recipes` to your own namespace and project name, and off you go!
+## What Is This?
 
-It also contains a basic unit test setup for both CAP and UI layer.
+A full-stack **SAP CAP / SAPUI5 TypeScript** application that manages recipes and their ingredients. The core feature — **scaling recipe ingredients to logical, usable amounts based on servings size** — is built live during the demo using AI-assisted development workflows.
+
+## The Demo
+
+This session demonstrates how AI coding agents collaborate across the entire software development lifecycle:
+
+1. **Product Owner agent** — Takes the high-level feature request ("scale recipe ingredients smartly") and produces a detailed **Product Requirements Document (PRD)**.
+2. **Architect agent** — Transforms the PRD into a **Technical Design specification**, defining data models, scaling algorithms, unit conversion logic, and smart rounding rules.
+3. **Developer agent** — Implements the feature using **Specification-Driven Development (SDD)** and **Test-Driven Development (TDD)**, writing tests first and then building the implementation to pass them.
+
+### The Scaling Challenge
+
+Scaling recipe ingredients is deceptively complex. Doubling a recipe isn't just "multiply everything by 2":
+
+- **Linear ingredients** (flour, sugar) scale proportionally
+- **Whole ingredients** (eggs, bananas) must round to whole numbers
+- **Non-linear ingredients** (herbs, yeast) scale at a diminishing rate
+- **Fixed ingredients** (a bay leaf, a pinch of salt) stay constant
+- **Smart rounding** turns `0.333 cups` into `0.33 cup` and `0.38 kg` into `380 g`
+- **Unit conversion** kicks in when amounts get awkward (`0.1 cups` → `tablespoons`, `2000 ml` → `2 liters`)
 
 ## Project Structure
-
-This template contains these folders and files, following the recommended project layout:
 
 | File or Folder | Purpose                                                                  |
 | -------------- | ------------------------------------------------------------------------ |
 | `app/`         | SAPUI5 frontend application (TypeScript) with Fiori elements annotations |
-| `db/`          | Domain models (CDS schema) and sample data                               |
-| `srv/`         | Service definitions (CDS) and implementation (TypeScript)                |
+| `db/`          | Domain models — `Recipe`, `Ingredient`, `Conversion` entities + CSV data |
+| `srv/`         | CAP service definitions (CDS) and implementation (TypeScript)            |
+| `test/`        | Jest test suites for backend logic                                       |
 | `package.json` | Project metadata and configuration                                       |
-| `readme.md`    | This getting started guide                                               |
 
-### What's Included
+### Key Files
 
-- **Database Layer** (`db/`): Sample entity `SomeEntity` with managed aspects (created/modified fields)
-- **Service Layer** (`srv/`): CAP service with CRUD operations and a custom `sayHello` function
-- **UI Layer** (`app/ui5/`): SAPUI5 application written in TypeScript with:
-    - Component-based architecture
-    - Controllers and views
-    - Fiori annotations for UI generation
-    - Unit and (WIP) E2E test setup
-- **Logging**: Custom logger implementation with formatters
-- **Testing**: Jest configuration for backend tests, UI5 test setup for frontend
+- **`db/schema.cds`** — Recipe, Ingredient (with `scalingType`), and Conversion entities
+- **`srv/recipes.cds`** — `RecipesService` exposing recipes and the `scaleRecipe` action
+- **`srv/recipes.ts`** — Service handler that orchestrates scaling
+- **`srv/utils/scaleRecipe.ts`** — The scaling logic (built live during the demo)
+- **`app/ui5/`** — SAPUI5 TypeScript frontend
 
-## Next Steps
+## Running the App
 
-- Open a new terminal and run `cds watch-ui5`
-- (in VS Code simply choose _**Terminal** > Run Task > cds watch-ui5_)
-- Start adding content, for example, a [db/schema.cds](db/schema.cds).
+```bash
+npm install
+cds watch
+```
+
+Or in VS Code: **Terminal → Run Task → cds watch**
+
+To include the UI5 frontend:
+
+```bash
+npm run watch-ui5
+```
+
+## Tech Stack
+
+- **SAP Cloud Application Programming Model (CAP)** with CDS
+- **SAPUI5** with TypeScript
+- **SQLite** (in-memory for development)
+- **Jest** for unit testing
+- **TypeScript** end-to-end (backend + frontend)
