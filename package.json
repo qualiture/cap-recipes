@@ -3,19 +3,19 @@
     "version": "1.0.0",
     "description": "A simple CAP TypeScript template.",
     "dependencies": {
-        "@sap/cds": "^9.7.0"
+        "@sap/cds": "^9.7.1"
     },
     "devDependencies": {
         "@cap-js/cds-typer": ">=0.38",
-        "@cap-js/cds-types": "^0.15.0",
+        "@cap-js/cds-types": "^0.16.0",
         "@cap-js/sqlite": "^2",
-        "@sapui5/types": "^1.144.1",
+        "@sapui5/types": "^1.145.0",
         "@types/jest": "^30.0.0",
-        "@types/node": "^25.2.2",
+        "@types/node": "^25.3.5",
         "cds-plugin-ui5": "^0.16.3",
         "cds-swagger-ui-express": "^0.11.0",
         "husky": "^9.1.7",
-        "lint-staged": "^16.2.7",
+        "lint-staged": "^16.3.2",
         "prettier": "^3.8.1",
         "ts-jest": "^29.4.6",
         "tsx": "^4",
