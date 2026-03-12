@@ -59,6 +59,10 @@ To include the UI5 frontend:
 npm run watch-ui5
 ```
 
+## Demo Branch
+
+The [`feature/taiefy-demo`](../../tree/feature/taiefy-demo) branch contains the verbatim changes as carried out by the AI during the live talk and demo at the **TAIEFY** (The SAP AI Intelligence Event for You) event on **March 10th, 2026**. You can watch the [replay on YouTube](https://www.youtube.com/live/lKVTvVKY0fw?t=18025s).
+
 ## Based On
 
 This project is derived from [cap-ts-template](https://github.com/qualiture/cap-ts-template) — a ready-to-use starter template for building full-stack SAP CAP applications with TypeScript. The template provides a pre-configured project structure with a CAP backend, SAPUI5 TypeScript frontend, Jest testing setup, ESLint and Prettier configuration, and Husky / lintstaged pre-commit hook, so you can skip the boilerplate and start building right away.
